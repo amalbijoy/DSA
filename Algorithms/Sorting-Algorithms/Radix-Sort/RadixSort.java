@@ -41,9 +41,9 @@ public class RadixSort {
         if (arr == null || arr.length == 0) {
             return;
         }
-        int max = getMax(arr); 
-        for (int exp = 1; max / exp > 0; exp *= 10) {
-            countSort(arr, exp);
+        int max = getMax(arr);
+        for (long exp = 1; max / exp > 0; exp *= 10) {
+            countSort(arr, (int) exp);
         }
     }
     public static int getMax(int[] arr) {

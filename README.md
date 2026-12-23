@@ -1,6 +1,6 @@
 # DSA
 
-Java examples of [data structures](Data-Structures/) and [algorithms](Algorithms/), with [bootcamp notes](Notes/) and a [PDF reference](NOTES.pdf).
+Java examples of [data structures](Data-Structures/) and [algorithms](Algorithms/), with [regression tests](tests/AlgorithmTests.java), [bootcamp notes](Notes/), and a [PDF reference](NOTES.pdf).
 
 ## Coverage
 
@@ -56,9 +56,21 @@ Enter the array length, the values in ascending order and the key to find, each 
 
 The program reports index `3` for the key `8`. Try an absent key such as `7` or an unsorted array to see how the program handles each case.
 
+## Run tests
+
+The repository includes a zero-dependency Java test runner in [tests/AlgorithmTests.java](tests/AlgorithmTests.java) covering [SelectionSort](Algorithms/Sorting-Algorithms/Selection-Sort/SelectionSort.java), [UniformBinarySearch](Algorithms/Searching-Algorithms/Uniform-Binary-Search/UniformBinarySearch.java) (Knuth Algorithm U), [InterpolationSearch](Algorithms/Searching-Algorithms/Interpolation-Search/InterpolationSearch.java) (iterative, overflow-safe), and [RadixSort](Algorithms/Sorting-Algorithms/Radix-Sort/RadixSort.java).
+
+```bash
+mkdir -p build/classes
+javac -d build/classes $(find . -name '*.java' -not -path './build/*' | sort)
+java -cp build/classes AlgorithmTests
+```
+
+Remove the temporary `build/` directory afterward if you want to keep the working tree clean.
+
 ## Checks
 
-GitHub Actions compiles the binary search, Hoare quicksort, Dijkstra, hash table and AVL tree examples on pushes and pull requests. These checks cover compilation only.
+GitHub Actions compiles every `.java` file in the repository (both together and standalone) on Java 21 and runs [tests/AlgorithmTests.java](tests/AlgorithmTests.java) on pushes and pull requests.
 
 ## Provenance
 
