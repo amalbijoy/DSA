@@ -1,6 +1,6 @@
 # DSA
 
-> Java implementations of core data structures and algorithms from my DSA practice and bootcamp work.
+Java examples of [data structures](Data-Structures/) and [algorithms](Algorithms/), with [bootcamp notes](Notes/) and a [PDF reference](NOTES.pdf).
 
 ## Coverage
 
@@ -34,35 +34,35 @@
 
 ## How the repository is organized
 
-Implementations are grouped by topic so individual examples can be compiled and studied independently. The `Notes/` directory contains learning material from the bootcamp.
+Each topic has its own directory. Start with [binary search](Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java) to see how the midpoint and bounds change as the search narrows.
 
-Example:
+## Run an example
+
+Use a JDK with `javac` and `java` on your path. The [CI workflow](.github/workflows/ci.yml) uses Java 21. From the repository root, run these commands in a shell.
 
 ```bash
-javac Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java
-java -cp Algorithms/Searching-Algorithms/Binary-Search BinarySearch
+mkdir -p build/classes
+javac -d build/classes Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java
+java -cp build/classes BinarySearch
 ```
 
-Check each source file for its exact class and package conventions before compiling.
+Enter the array length, the values in ascending order and the key to find, each on a separate line.
 
-## Learning focus
+```text
+5
+2 4 6 8 10
+8
+```
 
-The repository prioritizes readable implementations and understanding algorithm flow over micro-optimizations.
+The program reports index `3` for the key `8`. Try an absent key such as `7` or an unsorted array to see how the program handles each case.
 
-For stronger interview-preparation value, each implementation can be extended with:
+## Checks
 
-- time and space complexity notes
-- edge-case coverage
-- small deterministic tests
-- guidance on when the algorithm is useful
-
-## CI
-
-A GitHub Actions workflow performs compile checks on representative Java implementations. CI is intended as a basic build sanity check; it does not prove every algorithm is correct.
+GitHub Actions compiles the binary search, Hoare quicksort, Dijkstra, hash table and AVL tree examples on pushes and pull requests. These checks cover compilation only.
 
 ## Provenance
 
-This is a maintained learning repository. Some early material originated from a DSA bootcamp/fork; repository history should be treated as the source of truth for attribution.
+This repository is a fork of [Pranav-173/DSA](https://github.com/Pranav-173/DSA). The commit history records the authors of the examples and notes.
 
 ## License
 
