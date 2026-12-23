@@ -13,7 +13,22 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Compile representative implementations
+      - name: Compile all Java files
         run: |
+          set -euo pipefail
           mkdir -p build/classes
-          javac -d build/classes             Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java             Algorithms/Sorting-Algorithms/Quick-Sort/QuickSort_Hoare.java             Data-Structures/Graphs/Dijkstra/Dijkstra.java             Data-Structures/Hash-Table/HashTable.java             Data-Structures/Trees/AVLTree/AVLTree.java
+          mapfile -t java_files < <(find . -name '*.java' -not -path './build/*' | sort)
+          echo "Compiling ${#java_files[@]} Java files..."
+          javac -d build/classes "${java_files[@]}"
+      - name: Verify standalone compilation of each implementation
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            out_dir="build/standalone/${file%.java}"
+            mkdir -p "$out_dir"
+            javac -d "$out_dir" "$file"
+          done < <(find Algorithms Data-Structures -name '*.java' | sort)
+      - name: Run algorithm tests
+        run: |
+          set -euo pipefail
+          java -cp build/classes AlgorithmTests

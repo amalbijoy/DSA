@@ -1,7 +1,7 @@
 import java.util.Scanner;
 import java.util.Arrays;
 
-public class Selectionsort {
+public class SelectionSort {
 /*
 * Edge-case behavior:
 * - Negative size is rejected.

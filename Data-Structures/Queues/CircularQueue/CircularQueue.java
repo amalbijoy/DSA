@@ -1,12 +1,12 @@
 import java.util.Scanner;
 
-class Queue {
+class CircularArrayQueue {
     private int[] arr;
     private int front;
     private int rear;
     private int capacity;
     private int count;
-    public Queue(int size) {
+    public CircularArrayQueue(int size) {
         if (size <= 0) {
             throw new IllegalArgumentException("Queue size must be greater than 0.");
         }
@@ -89,7 +89,7 @@ public class CircularQueue {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int capacity = readPositiveInt(sc, "Enter Queue size: ");
-        Queue queue = new Queue(capacity);
+        CircularArrayQueue queue = new CircularArrayQueue(capacity);
         int choice;
         do {
             System.out.println("\n--- Circular Queue Operations ---");

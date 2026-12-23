@@ -52,33 +52,44 @@ public class UniformBinarySearch {
         }
         int n = arr.length;
         int[] deltas = buildDeltaTable(n);
-        int probe = deltas[0] - 1; // center probe
-        probe = Math.max(0, Math.min(n - 1, probe));
-        for (int i = 0; i < deltas.length; i++) {
+        // Knuth Algorithm U (TAOCP Vol. 3, 6.2.1):
+        // deltas[j] = floor((n + 2^j) / 2^(j + 1)) for j >= 0 while deltas[j] > 0.
+        // Probe starts at 0-based index (deltas[0] - 1) and steps by +/- deltas[step]
+        // without clamping out-of-bounds probes onto a valid index.
+        int probe = deltas[0] - 1;
+        int step = 1;
+        while (true) {
+            if (probe < 0 || probe >= n) {
+                return -1;
+            }
             if (arr[probe] == key) {
                 return probe;
             }
-            if (i == deltas.length - 1) {
-                break;
+            if (step >= deltas.length) {
+                return -1;
             }
-            int move = deltas[i + 1];
+            int move = deltas[step++];
             if (key < arr[probe]) {
                 probe -= move;
             } else {
                 probe += move;
             }
-            // Keep the probe index within valid bounds.
-            probe = Math.max(0, Math.min(n - 1, probe));
         }
-        return -1;
     }
-    private static int[] buildDeltaTable(int n) {
+    static int[] buildDeltaTable(int n) {
+        if (n <= 0) {
+            return new int[0];
+        }
         int[] temp = new int[32];
         int count = 0;
-        int delta = (n + 1) / 2;
-        while (delta > 0) {
-            temp[count++] = delta;
-            delta /= 2;
+        long power = 1L;
+        while (true) {
+            long delta = ((long) n + power) / (power << 1);
+            if (delta == 0) {
+                break;
+            }
+            temp[count++] = (int) delta;
+            power <<= 1;
         }
 
         return Arrays.copyOf(temp, count);

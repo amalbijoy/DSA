@@ -44,31 +44,32 @@ public class InterpolationSearch {
         sc.close();
     }
     public static int interpolationSearch(int arr[], int lo, int hi, int x) {
-        if (arr == null || arr.length == 0 || lo > hi) {
+        if (arr == null || arr.length == 0 || lo < 0 || hi >= arr.length || lo > hi) {
             return -1;
         }
-        int pos;
-        if (lo <= hi && x >= arr[lo] && x <= arr[hi]) {
+        while (lo <= hi && x >= arr[lo] && x <= arr[hi]) {
             if (arr[lo] == arr[hi]) {
-                if (arr[lo] == x)
-                    return lo;
-                return -1;
+                return arr[lo] == x ? lo : -1;
             }
-            long numerator = (long) (hi - lo) * (x - arr[lo]);
-            long denominator = (long) (arr[hi] - arr[lo]);
-            long posLong = lo + (numerator / denominator);
-            if (posLong < lo || posLong > hi) {
-                return -1;
-            }
-            pos = (int) posLong;
-            if (arr[pos] == x)
+            // Widen operands to 64-bit long before subtracting to prevent 32-bit int
+            // overflow across extreme int ranges (e.g. Integer.MIN_VALUE..Integer.MAX_VALUE).
+            // Since 0 <= indexSpan <= Integer.MAX_VALUE - 1 and
+            // 0 <= keyOffset <= valueRange <= (2^32 - 1),
+            // indexSpan * keyOffset <= (2^31 - 2) * (2^32 - 1) < Long.MAX_VALUE.
+            long indexSpan = (long) hi - lo;
+            long keyOffset = (long) x - arr[lo];
+            long valueRange = (long) arr[hi] - arr[lo];
+            int pos = (int) (lo + (indexSpan * keyOffset) / valueRange);
+            if (arr[pos] == x) {
                 return pos;
-            if (arr[pos] < x)
-                return interpolationSearch(arr, pos + 1, hi, x);
-            if (arr[pos] > x)
-                return interpolationSearch(arr, lo, pos - 1, x);
+            }
+            if (arr[pos] < x) {
+                lo = pos + 1;
+            } else {
+                hi = pos - 1;
+            }
         }
-        return -1;     
+        return -1;
     }
     public static boolean isSorted(int[] arr) {
         if (arr == null || arr.length < 2) {
