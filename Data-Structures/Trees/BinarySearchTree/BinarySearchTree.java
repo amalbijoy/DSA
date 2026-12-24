@@ -3,7 +3,7 @@ import java.util.Queue;
 
 public class BinarySearchTree {
     static class BST {
-        private static class Node {
+        static class Node {
             int data;
             Node left, right;
 

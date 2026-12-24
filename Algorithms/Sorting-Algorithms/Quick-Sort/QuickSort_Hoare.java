@@ -33,6 +33,9 @@ public class QuickSort_Hoare {
         sc.close();
     }
     public static int partition(int[] arr, int low, int high){
+        if (arr == null || low < 0 || high >= arr.length || low > high) {
+            throw new IllegalArgumentException("Invalid partition bounds: [" + low + ", " + high + "]");
+        }
         int pivot = arr[low + (high - low) / 2];
         while (low <= high) {
             while (arr[low] < pivot) {
@@ -57,6 +60,9 @@ public class QuickSort_Hoare {
         }
         if (low >= high) {
             return;
+        }
+        if (low < 0 || high >= arr.length) {
+            throw new IllegalArgumentException("Bounds out of range: [" + low + ", " + high + "] for length " + arr.length);
         }
         int pi = partition(arr, low, high);
         if (low < pi-1) {

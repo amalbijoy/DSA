@@ -20,21 +20,33 @@ public class Trie {
     }
 
     private int getValidatedIndex(char ch, int position, String input) {
-        char normalized = Character.toLowerCase(ch);
-        int index = normalized - 'a';
-        if (index < 0 || index >= 26) {
-            throw new IllegalArgumentException(
-                "Invalid character '" + ch + "' at position " + position
-                    + " in \"" + input + "\". Please use letters a-z only."
-            );
+        if (ch >= 'A' && ch <= 'Z') {
+            return ch - 'A';
         }
-        return index;
+        if (ch >= 'a' && ch <= 'z') {
+            return ch - 'a';
+        }
+        throw new IllegalArgumentException(
+            "Invalid character '" + ch + "' at position " + position
+                + " in \"" + input + "\". Please use letters a-z only."
+        );
+    }
+
+    private int[] toValidatedIndices(String text, String name) {
+        if (text == null) {
+            throw new IllegalArgumentException(name + " cannot be null.");
+        }
+        int[] indices = new int[text.length()];
+        for (int i = 0; i < text.length(); i++) {
+            indices[i] = getValidatedIndex(text.charAt(i), i, text);
+        }
+        return indices;
     }
 
     public void insert(String word) {
+        int[] indices = toValidatedIndices(word, "Word");
         TrieNode curr = root;
-        for (int i = 0; i < word.length(); i++) {
-            int index = getValidatedIndex(word.charAt(i), i, word);
+        for (int index : indices) {
             if (curr.children[index] == null) {
                 curr.children[index] = new TrieNode();
             }
@@ -44,9 +56,9 @@ public class Trie {
     }
 
     public boolean search(String word) {
+        int[] indices = toValidatedIndices(word, "Word");
         TrieNode curr = root;
-        for (int i = 0; i < word.length(); i++) {
-            int index = getValidatedIndex(word.charAt(i), i, word);
+        for (int index : indices) {
             if (curr.children[index] == null) {
                 return false;
             }
@@ -56,9 +68,9 @@ public class Trie {
     }
 
     public boolean startsWith(String prefix) {
+        int[] indices = toValidatedIndices(prefix, "Prefix");
         TrieNode curr = root;
-        for (int i = 0; i < prefix.length(); i++) {
-            int index = getValidatedIndex(prefix.charAt(i), i, prefix);
+        for (int index : indices) {
             if (curr.children[index] == null) {
                 return false;
             }

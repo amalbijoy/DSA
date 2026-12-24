@@ -1,9 +1,18 @@
 public class AdjacencyMatrix {
     private static void validateVertex(int[][] mat, int vertex, String name) {
+        if (mat == null) {
+            throw new IllegalArgumentException("Adjacency matrix cannot be null.");
+        }
+        if (mat.length == 0) {
+            throw new IllegalArgumentException(name + " Index out of bounds: " + vertex + ". Graph has no vertices.");
+        }
         if (vertex < 0 || vertex >= mat.length) {
             throw new IllegalArgumentException(
                 name + " Index out of bounds: " + vertex + ". Valid range is 0 to " + (mat.length - 1)
             );
+        }
+        if (mat[vertex] == null || mat[vertex].length != mat.length) {
+            throw new IllegalArgumentException("Adjacency matrix must be square and non-null.");
         }
     }
     public static void addEdge(int[][] mat, int i, int j) {
@@ -19,6 +28,9 @@ public class AdjacencyMatrix {
         mat[j][i] = 0; // for undirected graph
     }
     public static void displayMatrix(int[][] mat) {
+        if (mat == null) {
+            throw new IllegalArgumentException("Adjacency matrix cannot be null.");
+        }
         for (int[] row : mat) {
             for (int val : row) {
                 System.out.print(val + " ");

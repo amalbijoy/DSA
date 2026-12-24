@@ -3,11 +3,26 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 public class BFS {
+    private static void validateVertex(ArrayList<ArrayList<Integer>> adj, int vertex, String name) {
+        if (adj == null) {
+            throw new IllegalArgumentException("Adjacency list cannot be null.");
+        }
+        if (vertex < 0 || vertex >= adj.size()) {
+            throw new IllegalArgumentException(name + " index out of bounds: " + vertex);
+        }
+    }
     static void addEdge(ArrayList<ArrayList<Integer>> adj, int i, int j) {
+        validateVertex(adj, i, "Source vertex");
+        validateVertex(adj, j, "Destination vertex");
         adj.get(i).add(j);
-        adj.get(j).add(i);
+        if (i != j) {
+            adj.get(j).add(i);
+        }
     }
     static ArrayList<Integer> bfs(ArrayList<ArrayList<Integer>> adj) {
+        if (adj == null) {
+            return new ArrayList<>();
+        }
         int v = adj.size();
         // BFS forest traversal: iterate vertices in index order so disconnected
         // components are also visited in a deterministic output order.
@@ -21,7 +36,14 @@ public class BFS {
                 while (!q.isEmpty()) {
                     int curr = q.poll();
                     res.add(curr);
-                    for (int x : adj.get(curr)) {
+                    ArrayList<Integer> neighbors = adj.get(curr);
+                    if (neighbors == null) {
+                        continue;
+                    }
+                    for (int x : neighbors) {
+                        if (x < 0 || x >= v) {
+                            throw new IllegalArgumentException("Neighbor vertex index out of bounds: " + x);
+                        }
                         if (!visited[x]) {
                             visited[x] = true;
                             q.add(x);

@@ -1,13 +1,20 @@
 import java.util.Scanner;
 
-class MaxHeapPriorityQueue {
+public class PriorityQueue {
+    public static class MaxHeapPriorityQueue {
     int[] heap;
     int size;
     int capacity;
     MaxHeapPriorityQueue(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be greater than 0.");
+        }
         this.capacity = capacity;
         heap = new int[capacity];
         size = 0;
+    }
+    boolean isEmpty() {
+        return size == 0;
     }
     void insert(int value) {
         if (size == capacity) {
@@ -66,8 +73,7 @@ class MaxHeapPriorityQueue {
         }
         System.out.println();
     }
-}
-public class PriorityQueue {
+    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         MaxHeapPriorityQueue pq = new MaxHeapPriorityQueue(100);
@@ -87,9 +93,12 @@ public class PriorityQueue {
                     pq.insert(val);
                     break;
                 case 2:
-                    int deleted = pq.delete();
-                    if (deleted != -1)
+                    if (pq.isEmpty()) {
+                        pq.delete();
+                    } else {
+                        int deleted = pq.delete();
                         System.out.println("Deleted element: " + deleted);
+                    }
                     break;
                 case 3:
                     pq.display();

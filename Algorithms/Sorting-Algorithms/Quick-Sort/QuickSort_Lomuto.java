@@ -2,7 +2,10 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class QuickSort_Lomuto {
-    private static int partition(int[] array, int low, int high) {
+    public static int partition(int[] array, int low, int high) {
+        if (array == null || low < 0 || high >= array.length || low > high) {
+            throw new IllegalArgumentException("Invalid partition bounds: [" + low + ", " + high + "]");
+        }
         int pivot = array[high]; 
         int i = low - 1; 
         for (int j = low; j < high; j++) {
@@ -18,13 +21,25 @@ public class QuickSort_Lomuto {
         array[high] = temp;
         return i + 1;
     }
-    private static void quickSort(int[] array, int low, int high) {
+    public static void quickSort(int[] array, int low, int high) {
         if (array == null || array.length == 0 || low >= high) {
             return;
         }
-        int pi = partition(array, low, high);
-        quickSort(array, low, pi - 1);
-        quickSort(array, pi + 1, high);
+        if (low < 0 || high >= array.length) {
+            throw new IllegalArgumentException("Bounds out of range: [" + low + ", " + high + "] for length " + array.length);
+        }
+        // Recurse on the smaller partition and iterate on the larger one to bound
+        // call-stack depth to O(log n) even on sorted or all-duplicate inputs.
+        while (low < high) {
+            int pi = partition(array, low, high);
+            if (pi - low < high - pi) {
+                quickSort(array, low, pi - 1);
+                low = pi + 1;
+            } else {
+                quickSort(array, pi + 1, high);
+                high = pi - 1;
+            }
+        }
     }
 /*
 * Edge-case behavior:

@@ -1,6 +1,9 @@
 import java.util.*;
 public class PrefixArray {
     public static int[] computePrefixArray(String s) {
+        if (s == null || s.isEmpty()) {
+            return new int[0];
+        }
         int n = s.length();
         int[] lps = new int[n];
         int len = 0; 
@@ -28,5 +31,6 @@ public class PrefixArray {
         int[] prefixArray = computePrefixArray(input);
         System.out.println("Prefix Array:");
         System.out.println(Arrays.toString(prefixArray));
+        sc.close();
     }
 }

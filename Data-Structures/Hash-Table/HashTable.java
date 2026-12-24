@@ -11,13 +11,23 @@ public class HashTable {
         }
     }
     static void initialise(int tableSize) {
+        if (tableSize <= 0) {
+            throw new IllegalArgumentException("Hash table size must be positive.");
+        }
         size = tableSize;
         hasharray = new Dataitem[size];
     }
+    private static void ensureInitialised() {
+        if (hasharray == null || size <= 0) {
+            throw new IllegalStateException("Hash table is not initialised.");
+        }
+    }
     static int hashcode(int key) {
+        ensureInitialised();
         return Math.floorMod(key, size);
     }
     static void insert(int key, int data) {
+        ensureInitialised();
         int hashindex = hashcode(key);
         int startIndex = hashindex;
         int firstDeletedIndex = -1;
@@ -33,6 +43,9 @@ public class HashTable {
             }
             hashindex = (hashindex + 1) % size;
             if (hashindex == startIndex) {
+                if (firstDeletedIndex != -1) {
+                    break;
+                }
                 System.out.println("Hash Table is Full. Cannot Insert key: " + key);
                 return;
             }
@@ -44,6 +57,7 @@ public class HashTable {
         System.out.println("Inserted key " + key + " with data: " + data);
     }
     static Dataitem search(int key) {
+        ensureInitialised();
         int hashindex = hashcode(key);
         int startIndex = hashindex;
         while (hasharray[hashindex] != null) {
@@ -60,6 +74,7 @@ public class HashTable {
         return null;
     }
     static Dataitem deleteitem(int key) {
+        ensureInitialised();
         int hashindex = hashcode(key);
         int startIndex = hashindex;
         while (hasharray[hashindex] != null) {
@@ -75,6 +90,7 @@ public class HashTable {
         return null;
     }
     static void display() {
+        ensureInitialised();
         for (int i = 0; i < size; i++) {
             if (hasharray[i] != null && hasharray[i] != DELETED) {
                 System.out.println("Index " + i +

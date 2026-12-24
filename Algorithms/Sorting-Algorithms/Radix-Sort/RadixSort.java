@@ -41,12 +41,18 @@ public class RadixSort {
         if (arr == null || arr.length == 0) {
             return;
         }
+        if (containsNegative(arr)) {
+            throw new IllegalArgumentException("RadixSort supports non-negative integers only.");
+        }
         int max = getMax(arr);
         for (long exp = 1; max / exp > 0; exp *= 10) {
             countSort(arr, (int) exp);
         }
     }
     public static int getMax(int[] arr) {
+        if (arr == null || arr.length == 0) {
+            throw new IllegalArgumentException("Array must not be null or empty.");
+        }
         int max = arr[0];
         for (int i = 1; i < arr.length; i++) {
             if (arr[i] > max) {
@@ -56,6 +62,9 @@ public class RadixSort {
         return max;
     }
     public static boolean containsNegative(int[] arr) {
+        if (arr == null) {
+            return false;
+        }
         for (int value : arr) {
             if (value < 0) {
                 return true;
@@ -64,6 +73,15 @@ public class RadixSort {
         return false;
     }
     public static void countSort(int[] arr, int exp) {
+        if (arr == null || arr.length == 0) {
+            return;
+        }
+        if (exp <= 0) {
+            throw new IllegalArgumentException("Exponent must be positive: " + exp);
+        }
+        if (containsNegative(arr)) {
+            throw new IllegalArgumentException("RadixSort supports non-negative integers only.");
+        }
         int n = arr.length;
         int[] output = new int[n]; 
         int[] count = new int[10]; 

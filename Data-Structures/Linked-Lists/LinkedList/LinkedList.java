@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
-class SinglyLinkedList {
+public class LinkedList {
+    public static class SinglyLinkedList {
     private static class Node {
         int data;
         Node next;
@@ -141,8 +142,7 @@ class SinglyLinkedList {
         }
         System.out.println("null");
     }
-}
-public class LinkedList {
+    }
     public static void main(String[] args) {
         SinglyLinkedList list = new SinglyLinkedList();
         Scanner sc = new Scanner(System.in);

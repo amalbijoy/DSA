@@ -11,10 +11,32 @@ public class SuffixTrie {
     public SuffixTrie() {
         root = new SuffixNode();
     }
+    private int getValidatedIndex(char ch, int position, String input) {
+        if (ch >= 'A' && ch <= 'Z') {
+            return ch - 'A';
+        }
+        if (ch >= 'a' && ch <= 'z') {
+            return ch - 'a';
+        }
+        throw new IllegalArgumentException(
+            "Invalid character '" + ch + "' at position " + position
+                + " in \"" + input + "\". Please use letters a-z only."
+        );
+    }
+    private int[] toValidatedIndices(String text, String name) {
+        if (text == null) {
+            throw new IllegalArgumentException(name + " cannot be null.");
+        }
+        int[] indices = new int[text.length()];
+        for (int i = 0; i < text.length(); i++) {
+            indices[i] = getValidatedIndex(text.charAt(i), i, text);
+        }
+        return indices;
+    }
     public void insert(String word) {
+        int[] indices = toValidatedIndices(word, "Word");
         SuffixNode curr = root;
-        for (char ch : word.toCharArray()) {
-            int index = ch - 'a';
+        for (int index : indices) {
             if (curr.children[index] == null) {
                 curr.children[index] = new SuffixNode();
             }
@@ -23,14 +45,23 @@ public class SuffixTrie {
         curr.isEnd = true;
     }
     public void buildSuffixTrie(String text) {
-        for (int i = 0; i < text.length(); i++) {
-            insert(text.substring(i));
+        int[] indices = toValidatedIndices(text, "Text");
+        for (int start = 0; start < indices.length; start++) {
+            SuffixNode curr = root;
+            for (int i = start; i < indices.length; i++) {
+                int index = indices[i];
+                if (curr.children[index] == null) {
+                    curr.children[index] = new SuffixNode();
+                }
+                curr = curr.children[index];
+            }
+            curr.isEnd = true;
         }
     }
     public boolean search(String pattern) {
+        int[] indices = toValidatedIndices(pattern, "Pattern");
         SuffixNode curr = root;
-        for (char ch : pattern.toCharArray()) {
-            int index = ch - 'a';
+        for (int index : indices) {
             if (curr.children[index] == null) {
                 return false;
             }
@@ -47,5 +78,6 @@ public class SuffixTrie {
         System.out.print("Enter substring to search: ");
         String pattern = sc.nextLine();
         System.out.println("Substring exists: " + trie.search(pattern));
+        sc.close();
     }
 }
