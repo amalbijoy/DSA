@@ -19,16 +19,17 @@ jobs:
           mkdir -p build/classes
           mapfile -t java_files < <(find . -name '*.java' -not -path './build/*' | sort)
           echo "Compiling ${#java_files[@]} Java files..."
-          javac -d build/classes "${java_files[@]}"
+          javac -Xlint:all -Werror -d build/classes "${java_files[@]}"
       - name: Verify standalone compilation of each implementation
         run: |
           set -euo pipefail
           while IFS= read -r file; do
             out_dir="build/standalone/${file%.java}"
             mkdir -p "$out_dir"
-            javac -d "$out_dir" "$file"
+            javac -Xlint:all -Werror -d "$out_dir" "$file"
           done < <(find Algorithms Data-Structures -name '*.java' | sort)
-      - name: Run algorithm tests
+      - name: Run behavioral tests
         run: |
           set -euo pipefail
           java -cp build/classes AlgorithmTests
+          java -cp build/classes DataStructureTests

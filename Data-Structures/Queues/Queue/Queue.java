@@ -6,6 +6,9 @@ class Queue {
     private int rear;
     private int capacity;
     public Queue(int size) {
+        if (size <= 0) {
+            throw new IllegalArgumentException("Queue size must be greater than 0.");
+        }
         capacity = size;
         arr = new int[capacity];
         front = 0;
@@ -13,18 +16,16 @@ class Queue {
     }
     public void enqueue(int item) {
         if (isFull()) {
-            if (front > 0) {
-                int j = 0;
-                for (int i = front; i <= rear; i++) {
-                    arr[j++] = arr[i];
-                }
-                rear = j - 1;
-                front = 0;
-            }
-        }
-        if (isFull()) {
             System.out.println("Queue is Full. Can't Enqueue " + item);
             return;
+        }
+        if (!isEmpty() && rear == capacity - 1) {
+            int j = 0;
+            for (int i = front; i <= rear; i++) {
+                arr[j++] = arr[i];
+            }
+            rear = j - 1;
+            front = 0;
         }
         arr[++rear] = item;
         System.out.println(item + " Enqueued to Queue.");
@@ -63,7 +64,7 @@ class Queue {
         return rear == -1;
     }
     public boolean isFull() {
-        return rear == capacity - 1;
+        return !isEmpty() && (rear - front + 1) == capacity;
     }
     private static int readInt(Scanner sc, String prompt) {
         while (true) {

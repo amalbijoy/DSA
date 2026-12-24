@@ -5,6 +5,9 @@ class Stack {
     private int top;
     private int maxSize;
     public Stack(int size) {
+        if (size <= 0) {
+            throw new IllegalArgumentException("Stack size must be greater than 0.");
+        }
         maxSize = size;
         arr = new int[maxSize];
         top = -1;

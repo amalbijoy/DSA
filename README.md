@@ -1,6 +1,6 @@
 # DSA
 
-Java examples of [data structures](Data-Structures/) and [algorithms](Algorithms/), with [regression tests](tests/AlgorithmTests.java), [bootcamp notes](Notes/), and a [PDF reference](NOTES.pdf).
+Java examples of [data structures](Data-Structures/) and [algorithms](Algorithms/), with zero-dependency [behavioral tests](tests/), [bootcamp notes](Notes/), and a [PDF reference](NOTES.pdf).
 
 ## Coverage
 
@@ -58,19 +58,23 @@ The program reports index `3` for the key `8`. Try an absent key such as `7` or 
 
 ## Run tests
 
-The repository includes a zero-dependency Java test runner in [tests/AlgorithmTests.java](tests/AlgorithmTests.java) covering [SelectionSort](Algorithms/Sorting-Algorithms/Selection-Sort/SelectionSort.java), [UniformBinarySearch](Algorithms/Searching-Algorithms/Uniform-Binary-Search/UniformBinarySearch.java) (Knuth Algorithm U), [InterpolationSearch](Algorithms/Searching-Algorithms/Interpolation-Search/InterpolationSearch.java) (iterative, overflow-safe), and [RadixSort](Algorithms/Sorting-Algorithms/Radix-Sort/RadixSort.java).
+The repository includes a zero-dependency Java test suite under [tests/](tests/) covering all **37** implementations:
+
+- [tests/AlgorithmTests.java](tests/AlgorithmTests.java) — all 5 searching algorithms (`LinearSearch`, `BinarySearch`, `FibonacciSearch`, `UniformBinarySearch`, `InterpolationSearch`) and all 9 sorting algorithms (`BubbleSort`, `SelectionSort`, `InsertionSort`, `ShellSort`, `HeapSort`, `MergeSort`, `QuickSort_Hoare`, `QuickSort_Lomuto`, `RadixSort`).
+- [tests/DataStructureTests.java](tests/DataStructureTests.java) — all 23 data structures: graphs (`AdjacencyList`, `AdjacencyMatrix`, `BFS`, `DFS`, `Dijkstra`), `HashTable`, linked lists (`LinkedList`, `DoubleLinkedList`, `CircularLinkedList`), queues (`BoundedQueue`, `CircularQueue`, `PriorityQueue`, `Queue`), `Stack`, and trees/tries (`AVLTree`, `BinarySearchTree`, `BinaryTreeImplementation`, `BinaryTree`, `PrefixArray`, `PrefixTrie`, `SuffixArray`, `SuffixTrie`, `Trie`).
 
 ```bash
 mkdir -p build/classes
-javac -d build/classes $(find . -name '*.java' -not -path './build/*' | sort)
+javac -Xlint:all -Werror -d build/classes $(find . -name '*.java' -not -path './build/*' | sort)
 java -cp build/classes AlgorithmTests
+java -cp build/classes DataStructureTests
 ```
 
 Remove the temporary `build/` directory afterward if you want to keep the working tree clean.
 
 ## Checks
 
-GitHub Actions compiles every `.java` file in the repository (both together and standalone) on Java 21 and runs [tests/AlgorithmTests.java](tests/AlgorithmTests.java) on pushes and pull requests.
+GitHub Actions compiles every `.java` file in the repository (both together and standalone) on Java 21 with `-Xlint:all -Werror` and runs both [AlgorithmTests](tests/AlgorithmTests.java) and [DataStructureTests](tests/DataStructureTests.java) on pushes and pull requests.
 
 ## Provenance
 

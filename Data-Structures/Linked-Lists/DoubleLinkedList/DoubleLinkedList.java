@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
-class DoublyLinkedLists {
+public class DoubleLinkedList {
+    public static class DoublyLinkedLists {
     private static class Node {
         int data;
         Node prev;
@@ -112,8 +113,7 @@ class DoublyLinkedLists {
         }
         System.out.println("null");
     }
-}
-public class DoubleLinkedList {
+    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         DoublyLinkedLists dll = new DoublyLinkedLists();

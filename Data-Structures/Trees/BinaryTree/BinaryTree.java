@@ -1,6 +1,7 @@
 // Manual tree traversal demo:
 // This example builds a tree by wiring nodes manually and prints DFS traversals.
-class ManualTraversalTree {
+public class BinaryTree {
+    public static class ManualTraversalTree {
     private static class TraversalNode {
         int data;
         TraversalNode left;
@@ -46,9 +47,8 @@ class ManualTraversalTree {
             System.out.print(node.data + " ");
         }
     }
-}
+    }
 
-public class BinaryTree {
     public static void main(String[] args) {
         ManualTraversalTree tree = new ManualTraversalTree();
 

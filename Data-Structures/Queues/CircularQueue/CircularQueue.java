@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
-class CircularArrayQueue {
+public class CircularQueue {
+    public static class CircularArrayQueue {
     private int[] arr;
     private int front;
     private int rear;
@@ -65,8 +66,7 @@ class CircularArrayQueue {
     public boolean isFull() {
         return count == capacity;
     }
-}
-public class CircularQueue {
+    }
     private static int readInt(Scanner sc, String prompt) {
         while (true) {
             System.out.print(prompt);

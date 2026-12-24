@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
-class CircularLinkedLists {
+public class CircularLinkedList {
+    public static class CircularLinkedLists {
     private static class Node {
         int data;
         Node next;
@@ -127,8 +128,7 @@ class CircularLinkedLists {
         } while (temp != tail.next);
         System.out.println("Element " + key + " NOT Found!");
     }
-}
-public class CircularLinkedList {
+    }
     public static void main(String[] args) {
         CircularLinkedLists cll = new CircularLinkedLists();
         Scanner sc = new Scanner(System.in);

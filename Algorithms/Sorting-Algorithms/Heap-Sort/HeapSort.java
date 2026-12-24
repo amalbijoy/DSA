@@ -24,7 +24,7 @@ public class HeapSort {
       }
     }
     void heapify(int arr[], int n, int i) {
-      if (arr == null || n <= 0) {
+      if (arr == null || n <= 0 || n > arr.length || i < 0 || i >= n) {
         return;
       }
       int max = i; 

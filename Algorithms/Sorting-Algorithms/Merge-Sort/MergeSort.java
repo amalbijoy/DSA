@@ -36,12 +36,18 @@ public class MergeSort {
         if (arr == null || arr.length == 0 || left >= right) {
             return;
         }
+        if (left < 0 || right >= arr.length) {
+            throw new IllegalArgumentException("Bounds out of range: [" + left + ", " + right + "] for length " + arr.length);
+        }
         int mid = left + (right - left) / 2;
         mergeSort(arr, left, mid);
         mergeSort(arr, mid + 1, right);
         merge(arr, left, mid, right);
     }
     public static void merge(int[] arr, int left, int mid, int right) {
+        if (arr == null || left < 0 || mid < left || right < mid || right >= arr.length) {
+            throw new IllegalArgumentException("Invalid merge bounds: [" + left + ", " + mid + ", " + right + "]");
+        }
         int n1 = mid - left + 1;
         int n2 = right - mid;
         int[] L = new int[n1];

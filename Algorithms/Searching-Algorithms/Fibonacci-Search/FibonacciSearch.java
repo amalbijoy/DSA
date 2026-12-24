@@ -48,17 +48,17 @@ public class FibonacciSearch {
             return -1;
         }
         int n = arr.length;
-        int fnminus2 = 0;
-        int fnminus1 = 1;
-        int fn = fnminus1 + fnminus2;
+        long fnminus2 = 0L;
+        long fnminus1 = 1L;
+        long fn = fnminus1 + fnminus2;
         while (fn < n) {
             fnminus2 = fnminus1;
             fnminus1 = fn;
             fn = fnminus1 + fnminus2;
         }
-        int offset = -1;
-        while (fn > 1) {
-            int i = Math.min(offset + fnminus2, n - 1);
+        long offset = -1L;
+        while (fn > 1L) {
+            int i = (int) Math.min(offset + fnminus2, (long) n - 1L);
             if (arr[i] < key) {
                 fn = fnminus1;
                 fnminus1 = fnminus2;
@@ -72,8 +72,8 @@ public class FibonacciSearch {
                 return i;
             }
         }
-        if (fnminus1 == 1 && offset + 1 < n && arr[offset + 1] == key) {
-            return offset + 1;
+        if (fnminus1 == 1L && offset + 1L < n && arr[(int) (offset + 1L)] == key) {
+            return (int) (offset + 1L);
         }
         return -1;
     }

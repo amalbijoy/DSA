@@ -2,6 +2,12 @@ import java.util.*;
 
 public class AdjacencyList {
     private static void validateVertex(List<List<Integer>> adj, int vertex, String name) {
+        if (adj == null) {
+            throw new IllegalArgumentException("Adjacency list cannot be null.");
+        }
+        if (adj.isEmpty()) {
+            throw new IllegalArgumentException(name + " index out of bounds: " + vertex + ". Graph has no vertices.");
+        }
         if (vertex < 0 || vertex >= adj.size()) {
             throw new IllegalArgumentException(
                 name + " index out of bounds: " + vertex + ". Valid range is 0 to " + (adj.size() - 1)
@@ -12,15 +18,22 @@ public class AdjacencyList {
         validateVertex(adj, i, "Source vertex");
         validateVertex(adj, j, "Destination vertex");
         adj.get(i).add(j);
-        adj.get(j).add(i); // for undirected graph
+        if (i != j) {
+            adj.get(j).add(i); // for undirected graph
+        }
     }
     public static void removeEdge(List<List<Integer>> adj, int i, int j) {
         validateVertex(adj, i, "Source vertex");
         validateVertex(adj, j, "Destination vertex");
         adj.get(i).remove(Integer.valueOf(j));
-        adj.get(j).remove(Integer.valueOf(i)); // for undirected graph
+        if (i != j) {
+            adj.get(j).remove(Integer.valueOf(i)); // for undirected graph
+        }
     }
     public static void displayAdjList(List<List<Integer>> adj) {
+        if (adj == null) {
+            throw new IllegalArgumentException("Adjacency list cannot be null.");
+        }
         for (int i = 0; i < adj.size(); i++) {
             System.out.print(i + " --> ");
             for (int j : adj.get(i)) {
